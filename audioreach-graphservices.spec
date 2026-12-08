@@ -2,7 +2,7 @@
 
 Name:           audioreach-graphservices
 Version:        1.0.2
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        AudioReach graph service libraries
 License:        BSD-3-Clause
 URL:            https://github.com/Audioreach/audioreach-graphservices
@@ -21,6 +21,7 @@ BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  audioreach-linux-devel
+BuildRequires:  qcom-libdiag-devel
 
 %description
 Provides cross-platform libraries for managing audio graphs
@@ -49,7 +50,7 @@ autoreconf -fi
     --with-glib \
     --without-cutils \
     --with-syslog \
-    --with-dummy_diag \
+    --without-dummy_diag \
     --with-libdiag_headers \
     --with-qcom \
     --with-audio_dma_support \
@@ -79,6 +80,10 @@ rm -f %{buildroot}%{_bindir}/ats_gateway
 %{_libdir}/pkgconfig/*.pc
 
 %changelog
+* Mon Dec 01 2026 Chiluka Rohith <rchiluka@qti.qualcomm.com> - 1.0.2-3
+- Enable real DIAG transport for ATS: switch --without-dummy_diag and
+  add BuildRequires: qcom-libdiag-devel to support QACT over DIAG/USB.
+
 * Thu Nov 05 2026 Karthik S <karthik.s@oss.qualcomm.com> - 1.0.2-2
 - Add spf/api/modules/fnn_plus_calibration_api_fvxv.h, 
   defining MODULE_ID_FNN_PLUS and its calibration/configuration 
