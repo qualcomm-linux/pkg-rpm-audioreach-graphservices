@@ -1,15 +1,13 @@
 %global debug_package %{nil}
 
 Name:           audioreach-graphservices
-Version:        1.0.2
-Release:        3%{?dist}
+Version:        1.1.1
+Release:        1%{?dist}
 Summary:        AudioReach graph service libraries
 License:        BSD-3-Clause
 URL:            https://github.com/Audioreach/audioreach-graphservices
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch0:         0001-gsl-skip-amdb-registration-failure-for-LE-builds.patch
-Patch1:         0001-api-Add-calibration-API-header-for-FNN_PLUS.patch
-Patch2:         0001-acdb-fix-status-overwrite-by-HW-Accel-check-in-AcdbG.patch
 
 ExclusiveArch:  aarch64
 
@@ -80,6 +78,12 @@ rm -f %{buildroot}%{_bindir}/ats_gateway
 %{_libdir}/pkgconfig/*.pc
 
 %changelog
+* Fri Dec 11 2026 Febin Francis <ffrancis@qti.qualcomm.com> - 1.1.1-1
+- Update to 1.1.1
+- Add the spf ns level control param id and update the MMA module API
+- Add a dedicated timeout for dynamic module loading
+- Drop the FNN_PLUS header and acdb status patches, they are part of 1.1.1
+
 * Mon Dec 01 2026 Chiluka Rohith <rchiluka@qti.qualcomm.com> - 1.0.2-3
 - Enable real DIAG transport for ATS: switch --without-dummy_diag and
   add BuildRequires: qcom-libdiag-devel to support QACT over DIAG/USB.
